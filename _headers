@@ -1,0 +1,12 @@
+/*
+  Cloudflare Pages 自定义响应头
+  上传整个目录即可部署：
+    - 构建命令：无（纯静态）
+    - 输出目录：/（仓库根目录）
+  也可使用 wrangler CLI：
+    npx wrangler pages deploy . --project-name=temp-mail
+*/
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()

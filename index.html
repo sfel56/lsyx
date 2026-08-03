@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>临时邮箱 · 收件箱</title>
+    <meta name="description" content="在线临时邮箱，快速获取一次性邮箱地址并接收邮件，保护你的真实邮箱隐私">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a href="/" class="brand">
+                <span class="brand-icon">&#9993;</span>
+                <span class="brand-name">TempMail</span>
+            </a>
+            <span class="brand-tag">一次性临时邮箱</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="panel mail-panel">
+            <div class="mail-header">
+                <h1 class="mail-title">临时邮箱</h1>
+                <p class="mail-sub">邮箱地址有效期 10 分钟，到期自动失效</p>
+            </div>
+
+            <div class="mail-box">
+                <div class="mail-box-empty" id="mail-empty">
+                    <button class="btn btn-primary btn-lg" id="btn-create">获取临时邮箱</button>
+                    <p class="mail-empty-tip">点击上方按钮，获取一个临时邮箱地址</p>
+                </div>
+
+                <div class="mail-box-ready hidden" id="mail-ready">
+                    <div class="mail-address-row">
+                        <span class="mail-address" id="mail-address">-</span>
+                        <button class="btn btn-ghost" id="btn-copy-address" title="复制邮箱地址">复制</button>
+                    </div>
+                    <div class="mail-meta">
+                        <span>UUID：<code id="mail-uuid">-</code></span>
+                        <span class="countdown" id="mail-countdown"></span>
+                    </div>
+                    <div class="mail-actions">
+                        <button class="btn btn-primary" id="btn-refresh">刷新邮件</button>
+                        <button class="btn btn-ghost" id="btn-new">换一个邮箱</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel inbox-panel">
+            <div class="inbox-header">
+                <h2 class="inbox-title">收件箱</h2>
+                <div class="inbox-actions">
+                    <label class="switch">
+                        <input type="checkbox" id="auto-refresh">
+                        <span class="switch-slider"></span>
+                        <span class="switch-label">自动刷新</span>
+                    </label>
+                    <span class="inbox-timer" id="inbox-timer"></span>
+                </div>
+            </div>
+
+            <div class="inbox-body">
+                <div class="inbox-state" id="inbox-state"></div>
+                <ul class="mail-list hidden" id="mail-list"></ul>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal hidden" id="mail-modal">
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-subject">邮件详情</h3>
+                <button class="modal-close" data-close-modal>&times;</button>
+            </div>
+            <div class="modal-meta" id="modal-meta"></div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" id="btn-raw">查看原始内容</button>
+                <button class="btn btn-primary" id="btn-close" data-close-modal>关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
